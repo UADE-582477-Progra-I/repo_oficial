@@ -27,10 +27,6 @@ def crear_usuario():
     usuarios = storage.read_data(RUTA_USUARIOS)
 
     id_usuario = interface.get_id_usuario()
-    if any(u["id_usuario"] == id_usuario for u in usuarios):
-        print(f"Ya existe un usuario con id {id_usuario}.")
-        return False
-
     nombre = interface.get_nombre()
     email = interface.get_email()
     usuario = {
