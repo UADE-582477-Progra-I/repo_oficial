@@ -2,10 +2,10 @@
 import matplotlib.pyplot as plt
 
 AUD1 = [
-    [30,  40,  55,  50,  35, 25],
-    [35,  90, 170, 180,  80, 30],
-    [40, 150, 230, 220, 140, 35],
-    [25,  45,  70,  65,  40, 20]
+    [30,  40,  55,  50],
+    [35,  90, 170, 180],
+    [40, 150, 230, 220],
+    [25,  45,  70,  65]
 ]
 
 
@@ -54,6 +54,29 @@ def gen_mirror_vertical(matriz):
             mirror_vertical[i][j] = matriz[n_filas-1-i][j]
     return mirror_vertical
 
+def gen_rotar_90_horario(matriz):
+    n_filas = len(matriz)
+    n_columnas = len(matriz[0])
+    matriz_rotada = gen_matriz_nula(n_columnas, n_filas)
+
+    for i in range(n_columnas):
+        for j in range(n_filas):
+            matriz_rotada[i][j] = matriz[n_filas - 1 - j][i]
+
+    return matriz_rotada
+
+def gen_rotar_90_antihorario(matriz):
+    n_filas = len(matriz)
+    n_columnas = len(matriz[0])
+    matriz_rotada = gen_matriz_nula(n_columnas, n_filas)
+
+    for i in range(n_columnas):
+        for j in range(n_filas):
+            matriz_rotada[i][j] = matriz[j][n_columnas - 1 - i]
+
+    return matriz_rotada
+
+
 def mostrar_matriz(matriz):
     for fila in matriz:
         print(fila)
@@ -88,5 +111,9 @@ def main():
     mostrar_matriz(matriz_mirror_horizontal)
     plot_image(matriz_mirror_horizontal)
 
+    matriz_rotar_90_horario = gen_rotar_90_horario(matriz)
+    print(f"\nMatriz rotada 90 horario")
+    mostrar_matriz(matriz_rotar_90_horario)
+    plot_image(matriz_rotar_90_horario)
 if __name__ == "__main__":
     main()
