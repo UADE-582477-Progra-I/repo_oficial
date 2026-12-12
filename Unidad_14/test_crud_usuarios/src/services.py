@@ -22,6 +22,7 @@ def crear_usuario(nuevo_usuario):
     lo agrega a la lista cargada del JSON y persiste.
     Retorna True si se guardó, False si no"""
     usuarios = storage.read_data(RUTA_USUARIOS)
+    nuevo_usuario["id_usuario"] = generar_id_usuario(usuarios)
     usuarios.append(nuevo_usuario)
     return storage.write_data(RUTA_USUARIOS, usuarios)
 

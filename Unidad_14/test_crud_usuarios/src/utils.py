@@ -18,5 +18,5 @@ def validar_email(email:str):
     Retorna True:False"""
     # Definir un patron y un str y evaluar con de fullmatch
     # patron = r"[a-zA-Z]+@\w+[\.\w]+"     
-    patron = r"^[a-zA-Z0-9]+(?:\.[a-zA-Z0-9]+)*@[a-zA-Z0-9]+\.[a-zA-Z]{2,}(?:\.[a-zA-Z]{2,})?$"     
+    patron = r"^[a-zA-Z0-9.]+@\w+(\.\w+)+$"    
     return bool(re.fullmatch(patron, email))
